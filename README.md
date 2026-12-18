@@ -1,6 +1,6 @@
 # Fortress
 
-A falling-sand physics toy in retro style, written in Fortran for now reason really. Running in your browser as WebAssembly.
+A falling-sand physics toy in retro style, written in Fortran for no reason really. Running in your browser as WebAssembly.
 
 Every pixel on screen comes from Fortran: the physics, the windows, the menus, the font and the mouse pointer. The JavaScript is about 30 lines. It just copies the pixels to a canvas.
 
