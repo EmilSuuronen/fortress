@@ -1,4 +1,4 @@
-! app.f90 - Particle Lab 95: the desktop, the windows and the glue between the UI and the simulation.
+! app.f90 - Fortress: the desktop, the windows and the glue between the UI and the simulation.
 ! The browser calls the bind(c) procedures at the bottom; nothing else crosses the Fortran boundary.
 module app
   use iso_c_binding
@@ -86,14 +86,14 @@ contains
     call font_init()
     call sim_init(rseed)
     nz = 0
-    call win_setup(W_MAIN, 4, 4, 652, 501, "Particle Lab 95", .true.)
+    call win_setup(W_MAIN, 4, 4, 652, 501, "Fortress", .true.)
     call win_setup(W_ELEM, 660, 4, 136, 357, "Elements", .true.)
     call win_setup(W_CTRL, 660, 370, 136, 200, "Brush", .true.)
     call win_setup(W_MON, 150, 120, 334, 262, "System Monitor", .false.)
     call win_setup(W_PROPS, 390, 110, 260, 300, "Properties", .false.)
-    call win_setup(W_HELP, 120, 70, 400, 352, "Particle Lab Help", .false.)
-    call win_setup(W_ABOUT, 240, 170, 320, 210, "About Particle Lab 95", .false.)
-    call win_setup(W_CONFIRM, 250, 220, 300, 128, "Particle Lab 95", .false.)
+    call win_setup(W_HELP, 120, 70, 400, 352, "Fortress Help", .false.)
+    call win_setup(W_ABOUT, 240, 170, 320, 210, "About Fortress", .false.)
+    call win_setup(W_CONFIRM, 250, 220, 300, 128, "Fortress", .false.)
     call win_setup(W_WELCOME, 150, 130, 420, 250, "Welcome", .true.)
     wcanmin(W_ABOUT) = .false.
     wcanmin(W_CONFIRM) = .false.
@@ -107,7 +107,7 @@ contains
   end subroutine
 
   subroutine update_title()
-    wtitle(W_MAIN) = "Particle Lab 95 - " // trim(doc_name)
+    wtitle(W_MAIN) = "Fortress - " // trim(doc_name)
   end subroutine
 
   subroutine flash(s)
@@ -302,7 +302,7 @@ contains
       call update_title()
       call flash("Simulation cleared")
     case (A_EXIT)
-      call ask(A_SHUTDOWN, "Are you sure you want to shut down", "Particle Lab 95?", .true.)
+      call ask(A_SHUTDOWN, "Are you sure you want to shut down", "Fortress?", .true.)
     case (A_SHUTDOWN)
       shut_state = 1
       shut_timer = 0
@@ -382,9 +382,9 @@ contains
     confirm_l2 = l2
     confirm_dim = dim
     if (dim) then
-      wtitle(W_CONFIRM) = "Shut Down Particle95"
+      wtitle(W_CONFIRM) = "Shut Down Fortress"
     else
-      wtitle(W_CONFIRM) = "Particle Lab 95"
+      wtitle(W_CONFIRM) = "Fortress"
     end if
     call open_modal(W_CONFIRM)
   end subroutine
@@ -450,7 +450,7 @@ contains
       call menu_add("Help Topics", "F1", A_HELP, .false., .false.)
       call menu_add("Tip of the Day", "", A_WELCOME, .false., .false.)
       call menu_sep()
-      call menu_add("About Particle Lab 95", "", A_ABOUT, .false., .false.)
+      call menu_add("About Fortress", "", A_ABOUT, .false., .false.)
     end select
   end subroutine
 
@@ -466,7 +466,7 @@ contains
     character(len=24) :: labs(12)
     start_menu_run = 0
     n = 0
-    call sm_item(n, acts, labs, A_WIN + W_MAIN, "Particle Lab")
+    call sm_item(n, acts, labs, A_WIN + W_MAIN, "Fortress")
     call sm_item(n, acts, labs, A_WIN + W_ELEM, "Elements")
     call sm_item(n, acts, labs, A_WIN + W_CTRL, "Brush")
     call sm_item(n, acts, labs, A_WIN + W_MON, "System Monitor")
@@ -493,8 +493,7 @@ contains
     call fill(pop_x, pop_y, w, h, C_FACE)
     call bevel(pop_x, pop_y, w, h, BV_WINDOW)
     call vgradient(pop_x + 3, pop_y + 3, 22, h - 6, C_BLACK, C_SHADOW)
-    call text_vertical(pop_x + 8, pop_y + h - 8, "Particle", C_FACE, 1, .true.)
-    call text_vertical(pop_x + 8, pop_y + h - 8 - text_width_bold("Particle") - 4, "95", C_WHITE, 1, .true.)
+    call text_vertical(pop_x + 8, pop_y + h - 8, "Fortress", C_WHITE, 1, .true.)
     y = pop_y + 3
     do i = 1, n
       if (acts(i) == 0) then
@@ -555,7 +554,7 @@ contains
       x = 14 + (i - 1)*76
       y = 516
       select case (i)
-      case (1); lab = "Particle Lab"; act = A_WIN + W_MAIN
+      case (1); lab = "Fortress"; act = A_WIN + W_MAIN
       case (2); lab = "Monitor"; act = A_WIN + W_MON
       case (3); lab = "Properties"; act = A_WIN + W_PROPS
       case (4); lab = "Help"; act = A_HELP
@@ -689,7 +688,7 @@ contains
     call text(SW - w + 6, y + 11, trim(clk) // trim(ampm), C_BLACK)
     if (hit(SW - w - 3, y + 4, w, 22)) then
       call note_hover(5000)
-      call tooltip(5000, "Particle95 - powered by Fortran")
+      call tooltip(5000, "Fortress - powered by Fortran")
     end if
   end subroutine
 
@@ -1450,7 +1449,7 @@ contains
     integer :: y
     call art(ox + 14, oy + 14, 16, 16, IC_APP, 2)
     y = oy + 12
-    call text_bold(ox + 64, y, "Particle Lab 95", C_BLACK)
+    call text_bold(ox + 64, y, "Fortress", C_BLACK)
     call text(ox + 64, y + 14, "Version 1.0", C_BLACK)
     call etched_h(ox + 64, y + 30, 230)
     call text(ox + 64, y + 38, "A falling-sand physics toy written in", C_BLACK)
@@ -1489,9 +1488,8 @@ contains
     integer, intent(in) :: ox, oy
     integer :: i
     call text(ox + 12, oy + 10, "Welcome to", C_BLACK)
-    call text_big(ox + 12, oy + 24, "Particle Lab", C_BLACK, 3)
-    call text_big(ox + 205, oy + 24, "95", C_WHITE, 3)
-    call text_big(ox + 204, oy + 23, "95", C_NAVY, 3)
+    call text_big(ox + 13, oy + 25, "Fortress", C_WHITE, 3)
+    call text_big(ox + 12, oy + 24, "Fortress", C_NAVY, 3)
     ! tip panel
     call fill(ox + 12, oy + 64, 300, 140, C_WHITE)
     call bevel(ox + 10, oy + 62, 304, 144, BV_FIELD)
@@ -1525,8 +1523,9 @@ contains
     call vgradient(0, 0, SW, SH, rgb(0, 0, 60), rgb(0, 90, 150))
     call art(SW/2 - 48, 150, 16, 16, IC_APP, 6)
     w = 13*6*6
-    call text_big(SW/2 - 230, 270, "Particle Lab", C_WHITE, 6)
-    call text_big(SW/2 + 190, 262, "95", rgb(255, 210, 60), 6)
+    w = (text_width("Fortress") + 1)*6
+    call text_big(SW/2 - w/2 + 3, 273, "Fortress", rgb(0, 0, 40), 6)
+    call text_big(SW/2 - w/2, 270, "Fortress", C_WHITE, 6)
     call text(SW/2 - text_width("Fortran inside")/2, 340, "Fortran inside", C_FACE)
     p = (boot_frames*240)/75
     call bevel(SW/2 - 122, 380, 244, 16, BV_FIELD)
@@ -1534,15 +1533,15 @@ contains
     do i = 0, p - 1, 12
       call fill(SW/2 - 120 + i + 1, 383, min(10, p - i), 10, rgb(0, 160, 255))
     end do
-    call text(SW/2 - text_width("Starting Particle95...")/2, 410, "Starting Particle95...", C_FACE)
+    call text(SW/2 - text_width("Starting Fortress...")/2, 410, "Starting Fortress...", C_FACE)
   end subroutine
 
   subroutine draw_shutting_down()
     integer :: w
-    w = text_width("Please wait while Particle95 shuts down...")
+    w = text_width("Please wait while Fortress shuts down...")
     call fill(SW/2 - w/2 - 20, SH/2 - 20, w + 40, 40, C_FACE)
     call bevel(SW/2 - w/2 - 20, SH/2 - 20, w + 40, 40, BV_WINDOW)
-    call text(SW/2 - w/2, SH/2 - 4, "Please wait while Particle95 shuts down...", C_BLACK)
+    call text(SW/2 - w/2, SH/2 - 4, "Please wait while Fortress shuts down...", C_BLACK)
   end subroutine
 
   subroutine draw_safe_off()
@@ -1562,7 +1561,7 @@ end module app
 ! ============================================================================
 ! The exported entry points. These are the only symbols the web page uses.
 ! ============================================================================
-subroutine p95_init(rseed) bind(c, name="p95_init")
+subroutine fortress_init(rseed) bind(c, name="fortress_init")
   use iso_c_binding
   use app
   implicit none
@@ -1570,7 +1569,7 @@ subroutine p95_init(rseed) bind(c, name="p95_init")
   call app_init(int(rseed))
 end subroutine
 
-subroutine p95_frame(x, y, buttons, wheel_delta, t, clockm) bind(c, name="p95_frame")
+subroutine fortress_frame(x, y, buttons, wheel_delta, t, clockm) bind(c, name="fortress_frame")
   use iso_c_binding
   use app
   implicit none
@@ -1578,7 +1577,7 @@ subroutine p95_frame(x, y, buttons, wheel_delta, t, clockm) bind(c, name="p95_fr
   call app_frame(int(x), int(y), int(buttons), int(wheel_delta), int(t), int(clockm))
 end subroutine
 
-subroutine p95_key(code) bind(c, name="p95_key")
+subroutine fortress_key(code) bind(c, name="fortress_key")
   use iso_c_binding
   use ui, only: push_key
   implicit none
@@ -1586,7 +1585,7 @@ subroutine p95_key(code) bind(c, name="p95_key")
   call push_key(int(code))
 end subroutine
 
-function p95_fb() result(p) bind(c, name="p95_fb")
+function fortress_fb() result(p) bind(c, name="fortress_fb")
   use iso_c_binding
   use gfx, only: fb
   implicit none
@@ -1594,7 +1593,7 @@ function p95_fb() result(p) bind(c, name="p95_fb")
   p = transfer(c_loc(fb), p)
 end function
 
-function p95_slot_ptr(s) result(p) bind(c, name="p95_slot_ptr")
+function fortress_slot_ptr(s) result(p) bind(c, name="fortress_slot_ptr")
   use iso_c_binding
   use sim, only: slot
   implicit none
@@ -1603,7 +1602,7 @@ function p95_slot_ptr(s) result(p) bind(c, name="p95_slot_ptr")
   p = transfer(c_loc(slot(1, s)), p)
 end function
 
-function p95_slot_bytes() result(n) bind(c, name="p95_slot_bytes")
+function fortress_slot_bytes() result(n) bind(c, name="fortress_slot_bytes")
   use iso_c_binding
   use sim, only: GW, GH
   implicit none
@@ -1612,7 +1611,7 @@ function p95_slot_bytes() result(n) bind(c, name="p95_slot_bytes")
 end function
 
 ! Returns the slot that was just saved (1..3) so the page can store it, or 0.
-function p95_io() result(s) bind(c, name="p95_io")
+function fortress_io() result(s) bind(c, name="fortress_io")
   use iso_c_binding
   use app, only: io_pending
   implicit none
@@ -1622,7 +1621,7 @@ function p95_io() result(s) bind(c, name="p95_io")
 end function
 
 ! The page restored a saved slot into memory.
-subroutine p95_slot_loaded(s) bind(c, name="p95_slot_loaded")
+subroutine fortress_slot_loaded(s) bind(c, name="fortress_slot_loaded")
   use iso_c_binding
   use sim, only: slot_used
   implicit none

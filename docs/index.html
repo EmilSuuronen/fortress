@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Particle Lab 95 - a falling-sand physics toy written in Fortran</title>
+<title>Fortress - a falling-sand physics toy written in Fortran</title>
 <meta name="description" content="A pixel physics sandbox with 40 elements, heat, fire, electricity and a Windows 95 desktop, written in Fortran and compiled to WebAssembly.">
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
@@ -16,17 +16,17 @@
 </style>
 </head>
 <body>
-<canvas id="screen" width="800" height="600" aria-label="Particle Lab 95"></canvas>
-<noscript>Particle Lab 95 needs JavaScript to load its WebAssembly.</noscript>
+<canvas id="screen" width="800" height="600" aria-label="Fortress"></canvas>
+<noscript>Fortress needs JavaScript to load its WebAssembly.</noscript>
 <script type="module">
-// Everything you see is drawn by Fortran (particle95.wasm). This script only passes
+// Everything you see is drawn by Fortran (fortress.wasm). This script only passes
 // mouse and keyboard input in, copies Fortran's framebuffer to the canvas, and keeps
 // save slots in localStorage.
 const env = new Proxy({}, { get: (_, name) => () => { throw new Error(`Fortran runtime error: ${name}`); } });
-const { instance } = await WebAssembly.instantiateStreaming(fetch('particle95.wasm'), { env });
+const { instance } = await WebAssembly.instantiateStreaming(fetch('fortress.wasm'), { env });
 const F = instance.exports;
 const canvas = document.getElementById('screen'), ctx = canvas.getContext('2d');
-const screen = new ImageData(new Uint8ClampedArray(F.memory.buffer, F.p95_fb(), 800 * 600 * 4), 800, 600);
+const screen = new ImageData(new Uint8ClampedArray(F.memory.buffer, F.fortress_fb(), 800 * 600 * 4), 800, 600);
 
 let x = 0, y = 0, buttons = 0, wheel = 0;
 const pointer = e => {
@@ -40,26 +40,26 @@ canvas.onpointerdown = e => { pointer(e); canvas.setPointerCapture(e.pointerId);
 canvas.onpointerup = pointer;
 canvas.oncontextmenu = e => e.preventDefault();
 canvas.onwheel = e => { wheel += Math.sign(e.deltaY); e.preventDefault(); };
-addEventListener('keydown', e => { F.p95_key(e.keyCode); if (e.keyCode === 32 || e.keyCode === 112) e.preventDefault(); });
+addEventListener('keydown', e => { F.fortress_key(e.keyCode); if (e.keyCode === 32 || e.keyCode === 112) e.preventDefault(); });
 
-const slot = i => new Uint8Array(F.memory.buffer, F.p95_slot_ptr(i), F.p95_slot_bytes());
+const slot = i => new Uint8Array(F.memory.buffer, F.fortress_slot_ptr(i), F.fortress_slot_bytes());
 for (let i = 1; i <= 3; i++) {
-  const saved = localStorage.getItem(`particle95-slot${i}`);
-  if (saved) { slot(i).set(Uint8Array.from(atob(saved), c => c.charCodeAt(0))); F.p95_slot_loaded(i); }
+  const saved = localStorage.getItem(`fortress-slot${i}`);
+  if (saved) { slot(i).set(Uint8Array.from(atob(saved), c => c.charCodeAt(0))); F.fortress_slot_loaded(i); }
 }
 
-F.p95_init(Date.now() % 2147483647);
+F.fortress_init(Date.now() % 2147483647);
 requestAnimationFrame(function frame(t) {
   const now = new Date();
-  F.p95_frame(x, y, buttons, wheel, t | 0, now.getHours() * 60 + now.getMinutes());
+  F.fortress_frame(x, y, buttons, wheel, t | 0, now.getHours() * 60 + now.getMinutes());
   wheel = 0;
   ctx.putImageData(screen, 0, 0);
-  const saved = F.p95_io();
+  const saved = F.fortress_io();
   if (saved) {
     const bytes = slot(saved);
     let s = '';
     for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
-    localStorage.setItem(`particle95-slot${saved}`, btoa(s));
+    localStorage.setItem(`fortress-slot${saved}`, btoa(s));
   }
   requestAnimationFrame(frame);
 });

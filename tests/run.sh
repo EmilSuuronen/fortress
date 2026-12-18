@@ -9,7 +9,7 @@ for f in gfx font icons elements sim; do
 done
 gfortran -O2 -I "$B" tests/test_sim.f90 "$B"/gfx.o "$B"/elements.o "$B"/sim.o -o "$B/test_sim"
 "$B/test_sim"
-if [ -f docs/particle95.wasm ]; then
+if [ -f docs/fortress.wasm ]; then
   mkdir -p build/shots
   node tests/headless.mjs build/shots
 fi

@@ -1,4 +1,4 @@
-! elements.f90 - the periodic table of Particle Lab 95.
+! elements.f90 - the periodic table of Fortress.
 ! Every element is one row of properties; the simulation reads only these tables.
 module elements
   use gfx, only: rgb
